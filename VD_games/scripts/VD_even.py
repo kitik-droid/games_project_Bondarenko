@@ -1,37 +1,46 @@
-from prompt import string
 import random
 
-def is_even(number):
-	return number % 2 == 0
+def run_NOD_game():
 
-def run_even_game():
-
-    print("Welcome to the Brain Games!")
-    name = string("May I have your name? ")
+    print("Welcome to the VD Games!")
+    name = input("May I have your name? ")
     print(f"Hello, {name}!")
-    print('Answer "yes" if the number is even, otherwise answer "no".')
- 
-    correct_answers = 0
+    print("Find the greatest common divisor of given numbers.")
 
-    while correct_answers < 3:
-        number = random.randint(1, 100)
-        print(f"Even or not?:{number}")
-        user_answer = input()
-        print(f"Your answer:{user_answer}")
+    def gcd_game():
+        wins = 0
 
-        if is_even(number):
-            correct_answer = "yes"
-        else:
-            correct_answer = "no"
+        while wins < 3:
+            number = list(range(1, 101))
+            num1 = random.choice(number)
+            num2 = random.choice(number)
 
-        if user_answer == correct_answer:
-            print("You're good")
-            correct_answers += 1
-        
-        else:
-            print("Oops, incorrect")
-            print(f"Ok,{name}, let's start again")
-            return
-    
-    print(f"My congrats,good work, {name}!")
+            # Вычисляем НОД
+            a, b = num1, num2
+            while b:
+                a, b = b, a % b
+            correct_answer = a
+
+            print(f"Question: {num1} {num2}")
+            user_answer = input("Your answer: ")
+
+            try:
+                user_answer = int(user_answer)
+                if user_answer == correct_answer:
+                    print("Correct!")
+                    wins += 1
+                    if wins == 3:
+                        print(f"Congratulations, {name}!")
+                        break
+                else:
+                    print(f"'{user_answer}' is wrong answer ;(. Correct answer was '{correct_answer}'.")
+                    print(f"Let's try again, {name}!")
+                    wins = 0
+
+            except ValueError:
+                print("Please enter a valid number!")
+
+    gcd_game()
+
+
 

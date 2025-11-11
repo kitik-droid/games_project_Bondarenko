@@ -17,6 +17,8 @@ dependencies = [
 
 [project.scripts]
 VD-games = "VD_games.scripts.VD_main:main"
+VD-calc = "VD_games.scripts.VD_calc:run_calc_game"
+VD-gcd = "VD_games.scripts.VD_gcd:run_NOD_game"
 VD-even = "VD_games.scripts.VD_even:run_even_game"
 
 [tool.hatch.build.targets.wheel]
